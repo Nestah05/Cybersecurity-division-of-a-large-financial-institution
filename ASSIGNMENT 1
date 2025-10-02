@@ -1,0 +1,24 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Data
+months = ["07/2019", "08/2019", "09/2019", "10/2019", "11/2019"]
+searches = [50, 53, 59, 56, 62]
+direct = [39, 47, 42, 51, 51]
+social = [70, 80, 90, 87, 92]
+
+x = np.arange(len(months))   # positions
+w = 0.25                     # bar width
+
+# Plot bars
+plt.bar(x - w, searches, w, label="Searches", color="skyblue")
+plt.bar(x, direct, w, label="Direct", color="lightcoral")
+plt.bar(x + w, social, w, label="Social Media", color="gold")
+
+# Labels and title
+plt.title("Visitors by web traffic sources")
+plt.xlabel("Months")
+plt.ylabel("Visitors (in thousands)")
+plt.xticks(x, months)
+plt.legend()
+plt.show()
